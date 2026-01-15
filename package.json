@@ -1,0 +1,28 @@
+{
+  "name": "wp-elementor-importer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --loader ts-node/esm src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "cli:import": "node --loader ts-node/esm src/cli/import.ts",
+    "cli:import:publish": "node --loader ts-node/esm src/cli/import-publish.ts",
+    "wp:up": "./scripts/wp-up.sh",
+    "wp:app-password": "./scripts/wp-app-password.sh"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.83.0",
+    "playwright": "^1.49.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  }
+}
