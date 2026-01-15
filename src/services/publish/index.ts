@@ -16,10 +16,15 @@ export async function publishToWordPress(jobDir: string, pageTitle: string): Pro
     throw new Error("WP_URL, WP_USER, and WP_APP_PASSWORD must be set");
   }
 
-  const elementorData = await fs.readFile(`${jobDir}/elementor.json`, "utf-8");
+  const rawElementor = await fs.readFile(`${jobDir}/elementor.json`, "utf-8");
+  const parsed = JSON.parse(rawElementor) as { content?: unknown } | unknown;
+  const elementorData = Array.isArray((parsed as { content?: unknown }).content)
+    ? JSON.stringify((parsed as { content?: unknown }).content)
+    : rawElementor;
   const auth = Buffer.from(`${wpUser}:${wpPassword}`).toString("base64");
 
-  const response = await fetch(`${wpUrl}/wp-json/wp/v2/pages`, {
+  const baseUrl = wpUrl.endsWith("/") ? wpUrl.slice(0, -1) : wpUrl;
+  const response = await fetch(`${baseUrl}/?rest_route=/wp/v2/pages`, {
     method: "POST",
     headers: {
       Authorization: `Basic ${auth}`,

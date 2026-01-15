@@ -11,7 +11,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql
   wordpress:
-    image: wordpress:6.5-apache
+    image: wordpress:6.6-apache
     restart: unless-stopped
     ports:
       - "8080:80"

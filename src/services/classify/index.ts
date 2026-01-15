@@ -42,16 +42,24 @@ function ruleClassify(element: DomSnapshot["elements"][number]): { label: string
   if (element.tag === "h1") {
     return { label: "hero-heading", confidence: 0.8 };
   }
-  if (element.tag === "h2" || element.tag === "h3") {
+  if (["h2", "h3", "h4", "h5", "h6"].includes(element.tag)) {
     return { label: "section-title", confidence: 0.7 };
   }
   if (element.tag === "p") {
     return { label: "text-block", confidence: 0.7 };
   }
-  if (element.tag === "form" || element.tag === "input" || element.tag === "textarea") {
+  const size = parseFontSize(element.styles.fontSize);
+  const weight = parseFontWeight(element.styles.fontWeight);
+  if (size >= 32 && weight >= 600) {
+    return { label: "hero-heading", confidence: 0.6 };
+  }
+  if (size >= 22 && weight >= 600) {
+    return { label: "section-title", confidence: 0.6 };
+  }
+  if (element.tag === "form") {
     return { label: "contact-form", confidence: 0.7 };
   }
-  if (element.tag === "ul" || element.tag === "li") {
+  if (element.tag === "ul" || element.tag === "ol") {
     return { label: "icon-list", confidence: 0.55 };
   }
   return { label: "text-block", confidence: 0.4 };
@@ -62,11 +70,23 @@ function hasButtonStyle(element: DomSnapshot["elements"][number]) {
   return background !== "rgba(0, 0, 0, 0)" && background !== "transparent";
 }
 
+function parseFontSize(value: string | undefined) {
+  if (!value) return 0;
+  const match = value.match(/(\d+(?:\.\d+)?)/);
+  return match ? Number(match[1]) : 0;
+}
+
+function parseFontWeight(value: string | undefined) {
+  if (!value) return 0;
+  const numeric = Number(value);
+  return Number.isNaN(numeric) ? 0 : numeric;
+}
+
 async function llmClassify(element: DomSnapshot["elements"][number]): Promise<{ label: string; confidence: number }> {
   if (!client) return { label: "text-block", confidence: 0.4 };
 
   const response = await client.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-4o-2024-08-06",
     messages: [
       {
         role: "system",

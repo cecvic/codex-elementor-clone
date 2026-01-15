@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+storage/jobs/*
+!storage/jobs/.gitkeep
+.DS_Store
+.idea/
+.vscode/
+*.local
+docker-compose.override.yml

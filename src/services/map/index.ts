@@ -28,7 +28,7 @@ export function mapToElementor(
   const classificationMap = new Map(classifications.map((item) => [item.blockId, item]));
 
   const content: ElementorElement[] = layout.sections.map((section, sectionIndex) => {
-    const columns = section.columns.map((column, columnIndex) => {
+    const columns: ElementorElement[] = section.columns.map((column, columnIndex) => {
       const widgets: ElementorElement[] = column.blocks.map((block, blockIndex) => {
         const classification = classificationMap.get(block.id);
         const element = elementMap.get(block.elementIds[0]);
@@ -42,7 +42,7 @@ export function mapToElementor(
           _column_size: Math.round(100 / Math.max(section.columns.length, 1)),
         },
         elements: widgets,
-      };
+      } as ElementorElement;
     });
 
     return {
@@ -53,7 +53,7 @@ export function mapToElementor(
         padding: { unit: "px", top: 60, right: 0, bottom: 60, left: 0 }
       },
       elements: columns,
-    };
+    } as ElementorElement;
   });
 
   return {
